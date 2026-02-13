@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Bebi Justine ❤️</title>
+    <style>
+        :root {
+            --pink: #ff4d6d;
+            --green: #2ecc71;
+            --red: #e74c3c;
+            --soft-bg: #fff0f3;
+            --glass: rgba(255, 255, 255, 0.95);
+            --envelope-color: #ff85a1;
+        }
+
+        body {
+            margin: 0; padding: 0; min-height: 100vh;
+            display: flex; justify-content: center; align-items: center;
+            background: linear-gradient(135deg, #fff0f3 0%, #ffccd5 100%);
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            overflow-x: hidden;
+        }
+
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            padding: 40px; border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            text-align: center; z-index: 10;
+            max-width: 450px; width: 95%;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .btn-container {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            min-height: 200px;
+            position: relative;
+        }
+
+        button {
+            padding: 15px 35px; font-size: 1rem; font-weight: bold;
+            border: none; border-radius: 50px; cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        #yesBtn { background: var(--green); color: white; z-index: 100; }
+        #noBtn { background: var(--red); color: white; position: relative; z-index: 50; }
+
+        #gift-menu { display: none; }
+        .menu-grid { display: flex; flex-direction: column; gap: 15px; margin-top: 20px; }
+        .menu-btn { 
+            background: white; color: var(--pink); border: 2px solid var(--pink); 
+            width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px;
+        }
+        .menu-btn:hover { background: var(--pink); color: white; transform: translateY(-3px); }
+
+        .content-section {
+            display: none; position: fixed;
+            top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 90%; max-width: 500px; height: 80vh;
+            background: white; padding: 30px; border-radius: 30px; 
+            box-shadow: 0 25px 70px rgba(0,0,0,0.3); z-index: 200; text-align: center;
+        }
+
+        .overlay {
+            display: none; position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6); backdrop-filter: blur(8px); z-index: 150;
+        }
+
+        .flower-display { font-size: 100px; margin: 20px 0; animation: sway 3s ease-in-out infinite; }
+        @keyframes sway { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+
+        .envelope-wrapper { height: 380px; display: flex; justify-content: center; align-items: center; }
+        .envelope { position: relative; width: 250px; height: 180px; background: var(--envelope-color); cursor: pointer; transition: 0.4s; margin-top: 50px; }
+        .envelope:before { content: ""; position: absolute; top: 0; z-index: 2; border-top: 100px solid #ff4d6d; border-left: 125px solid transparent; border-right: 125px solid transparent; transform-origin: top; transition: all 0.4s 0.2s; }
+        .envelope:after { content: ""; position: absolute; z-index: 3; border-top: 90px solid transparent; border-right: 125px solid #ffafcc; border-bottom: 90px solid #ffafcc; border-left: 125px solid #ffafcc; }
+        .letter-content { position: absolute; top: 5px; left: 10px; width: 230px; height: 160px; background: white; z-index: 1; padding: 15px; transition: all 0.4s; overflow-y: auto; text-align: left; font-size: 0.85rem; color: #444; }
+        .envelope.open:before { transform: rotateX(180deg); z-index: 0; }
+        .envelope.open .letter-content { transform: translateY(-130px); height: 250px; width: 280px; left: -15px; z-index: 10; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+
+        .photobooth-strip img { width: 100%; border-radius: 10px; margin-bottom: 10px; border: 5px solid white; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+
+        @keyframes heartFall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="enchantedMusic" loop>
+        <source src="Enchanted.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="card" id="mainCard">
+        <div id="quiz">
+            <h1 style="color: var(--pink);">Will you be my Valentine? hehe ❤️</h1>
+            <p style="color: #888;">Specifically for you, My Bebi Justine! 😉</p>
+            <div class="btn-container">
+                <button id="yesBtn" onclick="showDashboard()">Yes</button>
+                <button id="noBtn" onmouseover="pushNo()">No</button>
+            </div>
+        </div>
+
+        <div id="gift-menu">
+            <h1 style="color: var(--pink);">Happy Valentine's, Bab 💖</h1>
+            <div class="menu-grid">
+                <button class="menu-btn" onclick="openSection('photo-pop')">📸 Our Photos</button>
+                <button class="menu-btn" onclick="openSection('music-pop')">🎵 Enchaning to meet you hehe</button>
+                <button class="menu-btn" onclick="openSection('flower-pop')">💐 Flowers for You</button>
+                <button class="menu-btn" onclick="openSection('letter-pop')">✉️ My letter and Especially My Apology</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay" onclick="closeAll()"></div>
+
+    <div class="content-section" id="flower-pop" style="height: auto;">
+        <h2 style="color: var(--pink);">A Bouquet for My Bebi 💐</h2>
+        <div class="flower-display">💐🌹🌷🌸</div>
+        <p style="color: #555; line-height: 1.6;">"Virtual flowers for the girl who deserves the real ones. <br>Happy Valentine's Day, love!"</p>
+        <button onclick="closeAll()" style="background:#eee; margin-top: 20px; width:100%;">Close</button>
+    </div>
+
+    <div class="content-section" id="photo-pop">
+        <h2 style="color: var(--pink);">Memories with you ✨</h2>
+        <div class="photobooth-strip" style="overflow-y: scroll; height: 80%;">
+            <img src="My bebi" onerror="this.src='https://via.placeholder.com/600x800?text=Photo+1'">
+            <img src="hihi" onerror="this.src='https://via.placeholder.com/600x800?text=Photo+2'">
+            <img src="love love ko" onerror="this.src='https://via.placeholder.com/600x800?text=Photo+3'">
+        </div>
+        <button onclick="closeAll()" style="background:#eee; margin-top: 10px; width:100%;">Back</button>
+    </div>
+
+    <div class="content-section" id="music-pop" style="height: auto;">
+        <h2 style="color: var(--pink);">Now Playing 🎶</h2>
+        <p>Taylor Swift - Enchanted</p>
+        <button onclick="toggleMusic()" id="playPauseBtn" style="background: var(--pink); color: white;">Pause Song ⏸️</button>
+        <button onclick="closeAll()" style="background:#eee; margin-top: 15px; width:100%;">Close</button>
+    </div>
+
+    <div class="content-section" id="letter-pop">
+        <h2 style="color: var(--pink);">Click the envelope ✉️</h2>
+        <div class="envelope-wrapper">
+            <div class="envelope" id="valentineEnvelope" onclick="toggleEnvelope()">
+                <div class="letter-content">
+                   <b>My Bebi Justine,</b><br><br>
+                    Hi love, alam ko this past few days lagi tayong nag aaway, but sana you know na super love na love kita, ikaw pa rin yung dati kong crushhhh yung tinamaan ng puso kooo, my crushiecakes since day one hihi. <br><br>
+                    Sana wag mong sukuan, sana ilaban pa rin natin hanggang huli bab. Bieny ko, i'm very sorry sa nagawa ko kagabi, i'm so fuck at that night, naakagago kooo, super gago ng nagawa ko :( sana mapatawad mo ako babi :(, i'm not doing that again to my princess :(, i'm very sorry, sana mapatawad mo pa ako love, sana ako pa rin, pero alam kong galit ka pa rin sakin hindi sapat tong message ko para mapatawad mo, kahit na ganon tatanggapin ko love, kahit gaano pa katagal at gaano pa ikaw kagalit sakin, susuyuin at susuyuin kita.  I love you so much bien, my love, my girlfriend, my asawa, my bebi, and mahal ko. HINDING HINDI KITA SUSUKUAN<br><br>
+                    Happy Valentines Love!<br>
+                    <b>- Jessy</b>
+                </div>
+            </div>
+        </div>
+        <button onclick="closeAll()" style="background:#eee; margin-top: 20px; width:100%;">Close</button>
+    </div>
+
+    <script>
+        const audio = document.getElementById('enchantedMusic');
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        let yesScale = 1;
+        let msgIndex = 0;
+
+        const guiltMessages = ["No", "Sure ka?", "Talaga ba? 🥺", "Babi! 🥺", "Isip ka muna...", "Don't do this", "I'll be sad", "YES na yan!"];
+
+        function pushNo() {
+            const x = (Math.random() - 0.5) * 250;
+            const y = (Math.random() - 0.5) * 250;
+            noBtn.style.transform = `translate(${x}px, ${y}px)`;
+            
+            msgIndex = (msgIndex + 1) % guiltMessages.length;
+            noBtn.innerHTML = guiltMessages[msgIndex];
+
+            yesScale += 0.2;
+            yesBtn.style.transform = `scale(${yesScale})`;
+        }
+
+        function showDashboard() {
+            // Start the song immediately when Yes is clicked
+            audio.play().catch(e => console.log("Autoplay blocked. User must click to start."));
+            
+            document.getElementById('quiz').style.display = 'none';
+            document.getElementById('gift-menu').style.display = 'block';
+            noBtn.style.display = 'none';
+            
+            for(let i=0; i<40; i++) { setTimeout(createHeart, i * 80); }
+        }
+
+        function openSection(id) {
+            document.getElementById('overlay').style.display = 'block';
+            document.getElementById(id).style.display = 'block';
+        }
+
+        function closeAll() {
+            document.getElementById('overlay').style.display = 'none';
+            document.querySelectorAll('.content-section').forEach(s => s.style.display = 'none');
+            document.getElementById('valentineEnvelope').classList.remove('open');
+        }
+
+        function toggleEnvelope() {
+            document.getElementById('valentineEnvelope').classList.toggle('open');
+        }
+
+        function toggleMusic() {
+            const btn = document.getElementById('playPauseBtn');
+            if (audio.paused) { audio.play(); btn.innerHTML = "Pause Song ⏸️"; }
+            else { audio.pause(); btn.innerHTML = "Play Song 🎵"; }
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.style.position = 'fixed';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '-5vh';
+            heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            heart.style.animation = `heartFall ${Math.random() * 3 + 2}s linear forwards`;
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+    </script>
+</body>
+</html>
